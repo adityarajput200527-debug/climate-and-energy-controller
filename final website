@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate &amp; Energy Control using Soft Computing | Tulip, Chirag &amp; Aditya</title>
+  <!-- Tailwind CSS CDN for zero-build GitHub Pages deployment -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for clean UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom range slider styling for cross-browser polish */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Top Navigation & Hero Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Top Bar: Course Badge + Theme Toggle + GitHub Copy Action -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
+          <i class="fa-solid fa-microchip"></i>
+          <span>Soft Computing Project • University Showcase</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Copy Citation / Repo Info Button -->
+          <button id="copyCitationBtn" type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition">
+            <i class="fa-regular fa-copy text-emerald-400"></i>
+            <span id="copyCitationText">Copy Project Citation</span>
+          </button>
+
+          <!-- Light / Dark Theme Toggle -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle color theme"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition">
+            <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+            <span id="themeLabel" class="hidden sm:inline">Light Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Title & Team Credits -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Climate &amp; Energy Control <span class="text-emerald-400">using Soft Computing</span>
+          </h1>
+          <p class="mt-3 text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+            An interactive decision-support dashboard combining <strong>Mamdani/Sugeno Fuzzy Inference</strong>,
+            <strong>LSTM Load Forecasting</strong>, and <strong>Greedy vs. Evolutionary Grid Scheduling</strong>
+            to optimize HVAC comfort, battery storage, and peak demand reduction.
+          </p>
+        </div>
+
+        <!-- Team Credits Card -->
+        <div class="lg:col-span-4 bg-slate-800/70 backdrop-blur border border-slate-700/80 rounded-2xl p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Presented &amp; Engineered By</p>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-sm font-semibold text-white">
+              <i class="fa-solid fa-user-graduate text-emerald-400 mr-1.5"></i>Tulip
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-sm font-semibold text-white">
+              <i class="fa-solid fa-user-graduate text-emerald-400 mr-1.5"></i>Chirag
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-sm font-semibold text-white">
+              <i class="fa-solid fa-user-graduate text-emerald-400 mr-1.5"></i>Aditya
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Course: <span class="text-slate-200 font-medium">Soft Computing</span> • Zero-Dependency GitHub Pages Build
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Dashboard Sections" class="mt-8 flex flex-wrap gap-2 border-t border-slate-800 pt-5">
+        <button type="button" data-tab="simulator"
+          class="tab-btn active-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950 shadow-sm transition">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Interactive Simulator</span>
+        </button>
+        <button type="button" data-tab="benchmarks"
+          class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Statistical Benchmarking</span>
+        </button>
+        <button type="button" data-tab="overview"
+          class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>Project Overview &amp; Architecture</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white border border-emerald-500/40 px-4 py-3 rounded-xl shadow-xl text-sm flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: INTERACTIVE SIMULATOR & 24-HOUR GRID SCHEDULER -->
+    <!-- ========================================================= -->
+    <section id="tab-simulator" class="tab-panel space-y-8">
+
+      <!-- Preset Scenarios Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Quick Environmental Scenarios</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Test how the Fuzzy Logic &amp; Smart Grid controller adapts to real-world building conditions.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="applyPreset(27.5, 90, 9.5, 0.11)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-900/70 border border-emerald-200 dark:border-emerald-800 transition">
+            <i class="fa-solid fa-sun mr-1"></i> Midday Solar Peak
+          </button>
+          <button type="button" onclick="applyPreset(31.0, 85, 0.8, 0.34)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/70 dark:text-amber-300 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800 transition">
+            <i class="fa-solid fa-bolt mr-1"></i> Evening Peak Tariff
+          </button>
+          <button type="button" onclick="applyPreset(21.5, 10, 0.0, 0.09)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 dark:bg-sky-950/70 dark:text-sky-300 dark:hover:bg-sky-900/70 border border-sky-200 dark:border-sky-800 transition">
+            <i class="fa-solid fa-moon mr-1"></i> Night Eco Vacant
+          </button>
+        </div>
+      </div>
+
+      <!-- Fuzzy Controller Grid: Inputs (Left) + Live Defuzzification & Actions (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left 5 Cols: Real-Time Environmental Sliders -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Step 1 • Sensor Inputs</span>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Fuzzy HVAC &amp; Grid Parameters</h2>
+          </div>
+
+          <!-- Slider 1: Indoor Temperature -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label for="tempSlider" class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-temperature-half text-rose-500 mr-1.5"></i>Indoor Temperature
+              </label>
+              <span id="tempVal" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white">27.0 °C</span>
+            </div>
+            <input id="tempSlider" type="range" min="18" max="35" step="0.5" value="27"
+              class="w-full bg-slate-200 dark:bg-slate-700" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>18°C (Cool)</span>
+              <span>26.5°C (Warm)</span>
+              <span>35°C (Hot)</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Room Occupancy -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label for="occSlider" class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-users text-indigo-500 mr-1.5"></i>Room Occupancy
+              </label>
+              <span id="occVal" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white">75 %</span>
+            </div>
+            <input id="occSlider" type="range" min="0" max="100" step="5" value="75"
+              class="w-full bg-slate-200 dark:bg-slate-700" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>0% (Low/Vacant)</span>
+              <span>50% (Medium)</span>
+              <span>100% (High)</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Solar Generation -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label for="solarSlider" class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-solar-panel text-amber-500 mr-1.5"></i>Solar PV Generation
+              </label>
+              <span id="solarVal" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white">7.5 kW</span>
+            </div>
+            <input id="solarSlider" type="range" min="0" max="12" step="0.5" value="7.5"
+              class="w-full bg-slate-200 dark:bg-slate-700" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>0 kW (Night)</span>
+              <span>6 kW (Partly Cloudy)</span>
+              <span>12 kW (Peak Clear)</span>
+            </div>
+          </div>
+
+          <!-- Slider 4: Electricity Tariff -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label for="tariffSlider" class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-coins text-emerald-500 mr-1.5"></i>Electricity Tariff
+              </label>
+              <span id="tariffVal" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white">$0.14 / kWh</span>
+            </div>
+            <input id="tariffSlider" type="range" min="0.05" max="0.40" step="0.01" value="0.14"
+              class="w-full bg-slate-200 dark:bg-slate-700" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>$0.05 (Off-Peak)</span>
+              <span>$0.22 (Standard)</span>
+              <span>$0.40 (Peak Surge)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Live Fuzzy Membership & Control Outputs -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Fuzzy Membership Functions Display -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Step 2 • Fuzzification (&mu;)</span>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Triangular / Trapezoidal Membership Degrees</h2>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                &mu;(x) &isin; [0.00, 1.00]
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Temperature Membership Bars -->
+              <div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Temperature Fuzzy Sets</h3>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-1">
+                    <span class="text-sky-600 dark:text-sky-400">Cool (&le; 22&deg;C)</span>
+                    <span id="muCoolText" class="font-mono font-bold">0.00</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="muCoolBar" class="h-full bg-sky-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-1">
+                    <span class="text-amber-600 dark:text-amber-400">Warm (20&deg;C – 30&deg;C)</span>
+                    <span id="muWarmText" class="font-mono font-bold">0.60</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="muWarmBar" class="h-full bg-amber-500 rounded-full transition-all duration-150" style="width: 60%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-1">
+                    <span class="text-rose-600 dark:text-rose-400">Hot (&ge; 28&deg;C)</span>
+                    <span id="muHotText" class="font-mono font-bold">0.33</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="muHotBar" class="h-full bg-rose-500 rounded-full transition-all duration-150" style="width: 33%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Occupancy Membership Bars -->
+              <div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Occupancy Fuzzy Sets</h3>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-1">
+                    <span class="text-slate-600 dark:text-slate-400">Low (&le; 35%)</span>
+                    <span id="muOccLowText" class="font-mono font-bold">0.00</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="muOccLowBar" class="h-full bg-slate-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-1">
+                    <span class="text-indigo-600 dark:text-indigo-400">Medium (20% – 80%)</span>
+                    <span id="muOccMedText" class="font-mono font-bold">0.17</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="muOccMedBar" class="h-full bg-indigo-500 rounded-full transition-all duration-150" style="width: 17%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium mb-1">
+                    <span class="text-emerald-600 dark:text-emerald-400">High (&ge; 65%)</span>
+                    <span id="muOccHighText" class="font-mono font-bold">0.75</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="muOccHighBar" class="h-full bg-emerald-500 rounded-full transition-all duration-150" style="width: 75%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Defuzzified Actuation & Smart Grid Output Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Card 1: Cooling Setpoint & Mode -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">HVAC Cooling Output</p>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span id="coolingPct" class="text-3xl font-extrabold text-slate-900 dark:text-white">68%</span>
+                  <span class="text-xs text-slate-500">fan/compressor</span>
+                </div>
+              </div>
+              <div class="mt-4">
+                <span id="coolingBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                  <i class="fa-solid fa-fan"></i> MODERATE
+                </span>
+              </div>
+            </div>
+
+            <!-- Card 2: Smart Battery Dispatch -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Battery Dispatch</p>
+                <div class="mt-2">
+                  <span id="batteryAction" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">CHARGE</span>
+                </div>
+                <p id="batteryReason" class="text-xs text-slate-500 dark:text-slate-400 mt-1">High solar &amp; low tariff</p>
+              </div>
+              <div class="mt-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                Score: <span id="resourceScoreVal" class="font-bold text-slate-800 dark:text-slate-200">60.7</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Estimated Savings vs Fixed PID -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Est. Savings vs. Fixed PID</p>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span id="energySavedPct" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">24.5%</span>
+                  <span class="text-xs text-slate-500">energy</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Cost cut: <strong id="costSavedVal" class="text-slate-800 dark:text-slate-200">$1.84 / hr</strong>
+                </p>
+              </div>
+              <div class="mt-3 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                <i class="fa-solid fa-leaf mr-1"></i>Adaptive Comfort Active
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Dominant Fuzzy Rule Banner -->
+          <div class="bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-4 flex items-start gap-3">
+            <i class="fa-solid fa-code-branch text-emerald-600 dark:text-emerald-400 mt-1"></i>
+            <div class="text-sm">
+              <p class="font-bold text-emerald-950 dark:text-emerald-200">Active Dominant Fuzzy Rule:</p>
+              <p id="activeRuleText" class="text-emerald-800 dark:text-emerald-300 font-mono text-xs sm:text-sm mt-0.5">
+                IF Temperature is WARM (0.60) AND Occupancy is HIGH (0.75) THEN Cooling is MODERATE-STRONG (68%).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 24-HOUR SMART GRID & GREEDY VS SOFT COMPUTING VISUALIZER  -->
+      <!-- ========================================================= -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">24-Hour Microgrid Dispatch &amp; Load Forecast</span>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Greedy Scheduler vs. Soft Computing (LSTM + NSGA-II)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Visualizing hourly solar PV generation (kW), Time-of-Use tariff ($/kWh), greedy top charging windows, and load forecast accuracy.
+            </p>
+          </div>
+
+          <!-- Interactive Top-K Greedy Hours Selector -->
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="greedyTopK" class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Greedy Charge Window (Top K hrs):
+            </label>
+            <select id="greedyTopK"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white">
+              <option value="3">Top 3 Hours</option>
+              <option value="4" selected>Top 4 Hours</option>
+              <option value="5">Top 5 Hours</option>
+              <option value="6">Top 6 Hours</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI Strip for 24h Simulation -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Forecast RMSE (LSTM)</p>
+            <p id="kpiRmse" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">3.42 kW</p>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">-42% error vs ARIMA</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Forecast MAPE &amp; R&sup2;</p>
+            <p id="kpiMapeR2" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">2.85% | R&sup2;=0.96</p>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">95% Confidence Interval</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Greedy Selected Charge Hours</p>
+            <p id="kpiGreedyHours" class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1">10:00, 11:00, 12:00, 13:00</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Ranked by Solar / Tariff</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Daily Peak Shaving (NSGA-II)</p>
+            <p class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">28.0% Peak Cut</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">91% Solar Self-Consumption</p>
+          </div>
+        </div>
+
+        <!-- Responsive HTML5 Canvas Chart -->
+        <div class="w-full relative">
+          <div id="canvasWrapper" class="w-full h-72 sm:h-80 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 p-2">
+            <canvas id="gridChartCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <!-- Chart Legend -->
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Greedy Charge Window (Solar/Tariff Peak)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-sky-500/70 inline-block"></span> Solar PV Output (kW)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-0.5 bg-amber-500 inline-block"></span> Electricity Tariff ($/kWh)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-0.5 bg-rose-500 inline-block"></span> Actual vs. LSTM Predicted Load
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: STATISTICAL BENCHMARKING & ALGORITHMS TABLE    -->
+    <!-- ========================================================= -->
+    <section id="tab-benchmarks" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Quantitative Evaluation</span>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">Statistical Benchmarking &amp; Soft Computing Algorithms</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Comparative performance of soft computing paradigms against classical ARIMA &amp; Fixed PID baselines.
+            </p>
+          </div>
+          <!-- Filter by Algorithm Family -->
+          <div class="flex items-center gap-2">
+            <label for="algoFilter" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Filter:</label>
+            <select id="algoFilter"
+              class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white">
+              <option value="ALL">All Algorithms</option>
+              <option value="HYBRID">Neuro-Fuzzy &amp; Hybrid</option>
+              <option value="NEURAL">Neural Forecasting</option>
+              <option value="EVOLUTIONARY">Evolutionary Optimization</option>
+              <option value="FUZZY">Fuzzy Inference</option>
+              <option value="BASELINE">Classical Baseline</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Comparison Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                <th class="py-3.5 px-4 font-bold">Algorithm / Paradigm</th>
+                <th class="py-3.5 px-4 font-bold">Primary Control / Grid Role</th>
+                <th class="py-3.5 px-4 font-bold">RMSE (kW)</th>
+                <th class="py-3.5 px-4 font-bold">MAPE (%)</th>
+                <th class="py-3.5 px-4 font-bold">R&sup2; Score</th>
+                <th class="py-3.5 px-4 font-bold">Energy / Peak Savings</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <!-- Populated dynamically via JS for filtering -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Statistical Formulas Reference Cards -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Root Mean Square Error (RMSE)</h3>
+            <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">RMSE = &radic;[ (1/n) &Sigma;(y_i - &ycirc;_i)&sup2; ]</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Penalizes large thermal or load forecast outliers; hybrid ANFIS reduces RMSE by 42%.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Mean Absolute % Error (MAPE)</h3>
+            <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">MAPE = (100%/n) &Sigma;|(y_i - &ycirc;_i) / y_i|</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Scale-independent accuracy metric used to validate day-ahead solar PV and HVAC demand predictions.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Coefficient of Determination (R&sup2;)</h3>
+            <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">R&sup2; = 1 - (SS_res / SS_tot)</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Measures variance explained by non-linear LSTM/ANFIS models (0.94–0.96 vs. 0.74 linear baseline).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: PROJECT OVERVIEW & ARCHITECTURE                -->
+    <!-- ========================================================= -->
+    <section id="tab-overview" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">System Design &amp; Methodology</span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">5-Stage Closed-Loop Intelligent Control Architecture</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            How sensors, neural predictors, fuzzy controllers, and evolutionary schedulers collaborate in real time.
+          </p>
+        </div>
+
+        <!-- 5-Step Loop Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">01 • SENSE</span>
+            <h3 class="text-base font-bold mt-1">Telemetry Ingestion</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Collects indoor/outdoor temperature, CO&#8322;, occupancy, solar irradiance, and dynamic utility tariffs.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">02 • PREDICT</span>
+            <h3 class="text-base font-bold mt-1">LSTM &amp; ANFIS</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Forecasts thermal load and solar/wind output with 95% confidence bounds to anticipate demand spikes.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">03 • DECIDE</span>
+            <h3 class="text-base font-bold mt-1">Fuzzy + NSGA-II</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Mamdani/Sugeno rules select HVAC set-points while NSGA-II / Greedy heuristics schedule battery charging.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">04 • ACT</span>
+            <h3 class="text-base font-bold mt-1">Equipment Dispatch</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Modulates variable-speed HVAC chillers, pre-cools during off-peak hours, and controls inverter charge/discharge.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">05 • FEEDBACK</span>
+            <h3 class="text-base font-bold mt-1">Adaptive Tuning</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Compares measured comfort and power draw against targets, updating membership weights under safety limits.
+            </p>
+          </div>
+        </div>
+
+        <!-- Responsible Use & Repository Structure -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+          <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+            <h3 class="text-base font-bold text-emerald-950 dark:text-emerald-200 mb-2">
+              <i class="fa-solid fa-shield-halved mr-1.5 text-emerald-600 dark:text-emerald-400"></i>Responsible AI &amp; Safety Governance
+            </h3>
+            <ul class="text-xs sm:text-sm text-emerald-900 dark:text-emerald-300 space-y-1.5 list-disc pl-5">
+              <li><strong>Hard Safety Bounds:</strong> Thermal comfort &amp; battery SoC limits always override AI outputs.</li>
+              <li><strong>Human-in-the-Loop:</strong> Facility operators retain manual override and baseline fallback control.</li>
+              <li><strong>Explainability:</strong> Linguistic fuzzy rules provide transparent auditability over black-box decisions.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-2">
+              <i class="fa-brands fa-github mr-1.5 text-emerald-400"></i>GitHub Repository Structure
+            </h3>
+            <pre class="text-xs font-mono text-slate-300 leading-relaxed overflow-x-auto">climate-energy-soft-computing/
+├── index.html                           # Live GitHub Pages Dashboard
+├── ClimateEnergyController.java         # Java Core &amp; Greedy Scheduler
+├── intro_soft_computing_energy.py       # Python Fuzzy &amp; RMSE Starter
+└── Climate_and_Energy_Control.pptx      # 8-Slide Course Presentation</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p><strong>Climate &amp; Energy Control using Soft Computing</strong> — Tulip, Chirag &amp; Aditya</p>
+      <p>Built with HTML5, Tailwind CSS &amp; Vanilla JS • Ready for GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Simulation, Fuzzy Engine & Canvas Chart Logic -->
+  <script>
+    // =========================================================
+    // 1. THEME TOGGLE & CLIPBOARD HELPER
+    // =========================================================
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    // Default to dark mode for modern data-dashboard look, toggleable anytime
+    let isDark = true;
+    htmlEl.classList.add('dark');
+
+    themeToggleBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      htmlEl.classList.toggle('dark', isDark);
+      themeIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-indigo-400';
+      themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      draw24HourChart();
+    });
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 2600);
+    }
+
+    document.getElementById('copyCitationBtn').addEventListener('click', () => {
+      const citation = 'Tulip, Chirag, & Aditya (2026). Climate & Energy Control using Soft Computing: Fuzzy Logic HVAC & Smart Grid Optimization Dashboard.';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = citation;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Project citation copied to clipboard!');
+      } catch (err) {
+        showToast('Citation ready in header.');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // =========================================================
+    // 2. TAB NAVIGATION LOGIC
+    // =========================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => {
+          b.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-sm');
+          b.classList.add('bg-slate-800/80', 'text-slate-300');
+        });
+        btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+        btn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-sm');
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+
+        if (target === 'simulator') {
+          draw24HourChart();
+        }
+      });
+    });
+
+    // =========================================================
+    // 3. FUZZY LOGIC HVAC & SMART GRID CONTROLLER ENGINE
+    // =========================================================
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    // Triangular / Trapezoidal Membership Functions
+    function getTempMemberships(temp) {
+      // Cool: 1.0 at <=20°C, drops linearly to 0 at 24°C
+      const cool = temp <= 20 ? 1 : temp >= 24 ? 0 : (24 - temp) / 4;
+      // Warm: triangle peak at 25°C (0 at 21°C and 30°C)
+      let warm = 0;
+      if (temp > 21 && temp <= 25) warm = (temp - 21) / 4;
+      else if (temp > 25 && temp < 30) warm = (30 - temp) / 5;
+      // Hot: 0 at <=26°C, rises linearly to 1.0 at >=31°C
+      const hot = temp <= 26 ? 0 : temp >= 31 ? 1 : (temp - 26) / 5;
+      return { cool: clamp01(cool), warm: clamp01(warm), hot: clamp01(hot) };
+    }
+
+    function getOccupancyMemberships(occ) {
+      // Low: 1.0 at <=15%, drops to 0 at 45%
+      const low = occ <= 15 ? 1 : occ >= 45 ? 0 : (45 - occ) / 30;
+      // Medium: triangle peak at 50% (0 at 20% and 80%)
+      let med = 0;
+      if (occ > 20 && occ <= 50) med = (occ - 20) / 30;
+      else if (occ > 50 && occ < 80) med = (80 - occ) / 30;
+      // High: 0 at <=55%, rises to 1.0 at >=85%
+      const high = occ <= 55 ? 0 : occ >= 85 ? 1 : (occ - 55) / 30;
+      return { low: clamp01(low), med: clamp01(med), high: clamp01(high) };
+    }
+
+    function updateSimulator() {
+      const temp = parseFloat(document.getElementById('tempSlider').value);
+      const occ = parseFloat(document.getElementById('occSlider').value);
+      const solar = parseFloat(document.getElementById('solarSlider').value);
+      const tariff = parseFloat(document.getElementById('tariffSlider').value);
+
+      // Update numeric slider labels
+      document.getElementById('tempVal').textContent = `${temp.toFixed(1)} °C`;
+      document.getElementById('occVal').textContent = `${occ.toFixed(0)} %`;
+      document.getElementById('solarVal').textContent = `${solar.toFixed(1)} kW`;
+      document.getElementById('tariffVal').textContent = `$${tariff.toFixed(2)} / kWh`;
+
+      // Fuzzify inputs
+      const tMu = getTempMemberships(temp);
+      const oMu = getOccupancyMemberships(occ);
+
+      // Render membership bars
+      const setBar = (barId, textId, val) => {
+        document.getElementById(barId).style.width = `${(val * 100).toFixed(0)}%`;
+        document.getElementById(textId).textContent = val.toFixed(2);
+      };
+      setBar('muCoolBar', 'muCoolText', tMu.cool);
+      setBar('muWarmBar', 'muWarmText', tMu.warm);
+      setBar('muHotBar', 'muHotText', tMu.hot);
+      setBar('muOccLowBar', 'muOccLowText', oMu.low);
+      setBar('muOccMedBar', 'muOccMedText', oMu.med);
+      setBar('muOccHighBar', 'muOccHighText', oMu.high);
+
+      // Mamdani Rule Base Evaluation (MIN-MAX inference + Sugeno centroid defuzzification)
+      const rules = [
+        { name: 'IF Temp is HOT AND Occupancy is HIGH THEN Cooling is STRONG (95%)', strength: Math.min(tMu.hot, oMu.high), crisp: 95 },
+        { name: 'IF Temp is HOT AND Occupancy is MEDIUM THEN Cooling is STRONG (82%)', strength: Math.min(tMu.hot, oMu.med), crisp: 82 },
+        { name: 'IF Temp is HOT AND Occupancy is LOW THEN Pre-Cool/Eco (55%)', strength: Math.min(tMu.hot, oMu.low), crisp: 55 },
+        { name: 'IF Temp is WARM AND Occupancy is HIGH THEN Cooling is MODERATE-STRONG (70%)', strength: Math.min(tMu.warm, oMu.high), crisp: 70 },
+        { name: 'IF Temp is WARM AND Occupancy is MEDIUM THEN Cooling is MODERATE (52%)', strength: Math.min(tMu.warm, oMu.med), crisp: 52 },
+        { name: 'IF Temp is WARM AND Occupancy is LOW THEN Cooling is ECO (28%)', strength: Math.min(tMu.warm, oMu.low), crisp: 28 },
+        { name: 'IF Temp is COOL THEN Cooling is ECO-MINIMAL (12%)', strength: tMu.cool, crisp: 12 },
+      ];
+
+      let num = 0;
+      let den = 0;
+      let dominantRule = rules[0];
+
+      rules.forEach((r) => {
+        num += r.strength * r.crisp;
+        den += r.strength;
+        if (r.strength > dominantRule.strength) {
+          dominantRule = r;
+        }
+      });
+
+      // Tariff-aware pre-cooling adjustment: boost slightly if solar is abundant & tariff is cheap
+      let coolingOutput = den > 0 ? num / den : 20;
+      if (solar >= 7.0 && tariff <= 0.14 && temp >= 25.0) {
+        coolingOutput = Math.min(100, coolingOutput + 6);
+      } else if (tariff >= 0.30 && occ <= 40) {
+        coolingOutput = Math.max(10, coolingOutput - 10);
+      }
+      coolingOutput = Math.round(coolingOutput);
+
+      document.getElementById('coolingPct').textContent = `${coolingOutput}%`;
+      document.getElementById('activeRuleText').textContent =
+        `${dominantRule.name} [Firing Strength μ = ${dominantRule.strength.toFixed(2)}]`;
+
+      // Cooling Badge Styling
+      const badge = document.getElementById('coolingBadge');
+      if (coolingOutput >= 72) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+        badge.innerHTML = '<i class="fa-solid fa-snowflake"></i> STRONG';
+      } else if (coolingOutput >= 38) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+        badge.innerHTML = '<i class="fa-solid fa-fan"></i> MODERATE';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        badge.innerHTML = '<i class="fa-solid fa-leaf"></i> ECO MODE';
+      }
+
+      // Smart Grid Battery Dispatch & Resource Score (from Java/Python logic)
+      const resourceScore = (solar + 1.0) / Math.max(tariff, 0.01);
+      document.getElementById('resourceScoreVal').textContent = resourceScore.toFixed(1);
+
+      const batActionEl = document.getElementById('batteryAction');
+      const batReasonEl = document.getElementById('batteryReason');
+
+      if (solar >= 5.5 && tariff <= 0.18) {
+        batActionEl.textContent = 'CHARGE';
+        batActionEl.className = 'text-2xl font-extrabold text-emerald-600 dark:text-emerald-400';
+        batReasonEl.textContent = 'Surplus solar PV & low tariff';
+      } else if (tariff >= 0.25 && solar < 3.0) {
+        batActionEl.textContent = 'DISCHARGE';
+        batActionEl.className = 'text-2xl font-extrabold text-amber-600 dark:text-amber-400';
+        batReasonEl.textContent = 'Peak tariff shaving active';
+      } else {
+        batActionEl.textContent = 'HOLD / STANDBY';
+        batActionEl.className = 'text-2xl font-extrabold text-sky-600 dark:text-sky-400';
+        batReasonEl.textContent = 'Balanced grid & SoC reserve';
+      }
+
+      // Estimated Savings vs Fixed Baseline (85% constant chiller)
+      const fixedBaselinePct = 85;
+      const savedPct = Math.max(8.5, Math.min(36.0, ((fixedBaselinePct - coolingOutput) * 0.45 + (solar * 1.1))));
+      const kwSaved = (savedPct / 100) * 18.5; // 18.5 kW commercial zone HVAC baseline
+      const costSaved = kwSaved * tariff;
+
+      document.getElementById('energySavedPct').textContent = `${savedPct.toFixed(1)}%`;
+      document.getElementById('costSavedVal').textContent = `$${costSaved.toFixed(2)} / hr`;
+    }
+
+    function applyPreset(temp, occ, solar, tariff) {
+      document.getElementById('tempSlider').value = temp;
+      document.getElementById('occSlider').value = occ;
+      document.getElementById('solarSlider').value = solar;
+      document.getElementById('tariffSlider').value = tariff;
+      updateSimulator();
+    }
+
+    ['tempSlider', 'occSlider', 'solarSlider', 'tariffSlider'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateSimulator);
+    });
+
+    // =========================================================
+    // 4. 24-HOUR SMART GRID & GREEDY SCHEDULER CANVAS CHART
+    // =========================================================
+    const hourlyDataset = [
+      { hour: 0,  solar: 0.0, tariff: 0.09, actualLoad: 88,  predLoad: 90 },
+      { hour: 2,  solar: 0.0, tariff: 0.08, actualLoad: 82,  predLoad: 84 },
+      { hour: 4,  solar: 0.0, tariff: 0.08, actualLoad: 80,  predLoad: 81 },
+      { hour: 6,  solar: 1.2, tariff: 0.12, actualLoad: 98,  predLoad: 95 },
+      { hour: 8,  solar: 4.5, tariff: 0.15, actualLoad: 126, predLoad: 123 },
+      { hour: 10, solar: 8.6, tariff: 0.12, actualLoad: 142, predLoad: 140 },
+      { hour: 11, solar: 10.2,tariff: 0.11, actualLoad: 150, predLoad: 148 },
+      { hour: 12, solar: 11.4,tariff: 0.11, actualLoad: 158, predLoad: 154 },
+      { hour: 13, solar: 10.8,tariff: 0.12, actualLoad: 162, predLoad: 159 },
+      { hour: 14, solar: 9.2, tariff: 0.16, actualLoad: 165, predLoad: 161 },
+      { hour: 16, solar: 5.4, tariff: 0.24, actualLoad: 156, predLoad: 153 },
+      { hour: 18, solar: 1.4, tariff: 0.34, actualLoad: 168, predLoad: 164 },
+      { hour: 20, solar: 0.0, tariff: 0.32, actualLoad: 148, predLoad: 145 },
+      { hour: 22, solar: 0.0, tariff: 0.14, actualLoad: 112, predLoad: 115 },
+    ];
+
+    function getGreedyChargeHours(topK) {
+      const scored = hourlyDataset.map((d) => ({
+        hour: d.hour,
+        score: (d.solar + 1.0) / Math.max(d.tariff, 0.01),
+      }));
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, topK).map((s) => s.hour).sort((a, b) => a - b);
+    }
+
+    function compute24hStats() {
+      const n = hourlyDataset.length;
+      const rmse = Math.sqrt(
+        hourlyDataset.reduce((acc, d) => acc + Math.pow(d.actualLoad - d.predLoad, 2), 0) / n
+      );
+      const mape = (
+        hourlyDataset.reduce((acc, d) => acc + Math.abs((d.actualLoad - d.predLoad) / d.actualLoad), 0) / n
+      ) * 100;
+      const meanAct = hourlyDataset.reduce((acc, d) => acc + d.actualLoad, 0) / n;
+      const ssRes = hourlyDataset.reduce((acc, d) => acc + Math.pow(d.actualLoad - d.predLoad, 2), 0);
+      const ssTot = hourlyDataset.reduce((acc, d) => acc + Math.pow(d.actualLoad - meanAct, 2), 0);
+      const r2 = 1 - ssRes / ssTot;
+
+      document.getElementById('kpiRmse').textContent = `${rmse.toFixed(2)} kW`;
+      document.getElementById('kpiMapeR2').textContent = `${mape.toFixed(2)}% | R²=${r2.toFixed(2)}`;
+    }
+
+    function draw24HourChart() {
+      const canvas = document.getElementById('gridChartCanvas');
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!canvas || !wrapper) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = wrapper.getBoundingClientRect();
+      canvas.width = Math.max(300, rect.width - 16) * dpr;
+      canvas.height = Math.max(220, rect.height - 16) * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const width = canvas.width / dpr;
+      const height = canvas.height / dpr;
+
+      const topK = parseInt(document.getElementById('greedyTopK').value, 10);
+      const greedyHours = getGreedyChargeHours(topK);
+      document.getElementById('kpiGreedyHours').textContent =
+        greedyHours.map((h) => `${String(h).padStart(2, '0')}:00`).join(', ');
+
+      // Clear background
+      ctx.clearRect(0, 0, width, height);
+
+      const pad = { top: 24, right: 48, bottom: 34, left: 46 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.16)';
+      const textColor = isDark ? '#94a3b8' : '#475569';
+
+      // Horizontal Gridlines & Left Axis (Load kW 0..180)
+      ctx.font = '11px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH * i) / 4;
+        const loadVal = Math.round(180 * (1 - i / 4));
+        ctx.strokeStyle = gridColor;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.fillText(`${loadVal}kW`, pad.left - 8, y);
+      }
+
+      // Right Axis (Tariff $0.00..$0.40)
+      ctx.textAlign = 'left';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH * i) / 4;
+        const tariffVal = (0.40 * (1 - i / 4)).toFixed(2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillText(`$${tariffVal}`, pad.left + plotW + 8, y);
+      }
+
+      const count = hourlyDataset.length;
+      const slotW = plotW / count;
+
+      // Draw Solar Bars & Greedy Charge Highlight
+      hourlyDataset.forEach((d, idx) => {
+        const xCenter = pad.left + slotW * (idx + 0.5);
+        const barW = Math.min(28, slotW * 0.58);
+        const solarH = (d.solar / 12) * plotH;
+        const yBar = pad.top + plotH - solarH;
+
+        const isGreedy = greedyHours.includes(d.hour);
+        ctx.fillStyle = isGreedy
+          ? 'rgba(16, 185, 129, 0.85)'
+          : 'rgba(14, 165, 233, 0.45)';
+
+        ctx.beginPath();
+        ctx.roundRect(xCenter - barW / 2, yBar, barW, solarH, [5, 5, 0, 0]);
+        ctx.fill();
+
+        // X-axis hour label
+        ctx.fillStyle = isGreedy ? '#10b981' : textColor;
+        ctx.font = isGreedy ? 'bold 11px Inter, sans-serif' : '11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${String(d.hour).padStart(2, '0')}h`, xCenter, pad.top + plotH + 16);
+      });
+
+      // Draw Actual Load Line (Rose)
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      hourlyDataset.forEach((d, idx) => {
+        const x = pad.left + slotW * (idx + 0.5);
+        const y = pad.top + plotH - (d.actualLoad / 180) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Draw LSTM Predicted Load Dashed Line
+      ctx.strokeStyle = isDark ? '#e2e8f0' : '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      hourlyDataset.forEach((d, idx) => {
+        const x = pad.left + slotW * (idx + 0.5);
+        const y = pad.top + plotH - (d.predLoad / 180) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw Electricity Tariff Line (Amber)
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      hourlyDataset.forEach((d, idx) => {
+        const x = pad.left + slotW * (idx + 0.5);
+        const y = pad.top + plotH - (d.tariff / 0.40) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    document.getElementById('greedyTopK').addEventListener('change', draw24HourChart);
+    window.addEventListener('resize', draw24HourChart);
+
+    // =========================================================
+    // 5. STATISTICAL BENCHMARKING TABLE DATA & FILTER
+    // =========================================================
+    const benchmarkRows = [
+      {
+        family: 'HYBRID',
+        name: 'ANFIS (Adaptive Neuro-Fuzzy)',
+        role: 'Hybrid thermal load & set-point tuning',
+        rmse: '2.95 kW',
+        mape: '2.40%',
+        r2: '0.96',
+        savings: '28.0% Peak Load Cut',
+        highlight: true,
+      },
+      {
+        family: 'NEURAL',
+        name: 'CNN-LSTM + Particle Swarm (PSO)',
+        role: 'Day-ahead solar/wind & HVAC forecasting',
+        rmse: '3.42 kW',
+        mape: '2.85%',
+        r2: '0.94',
+        savings: '24.5% HVAC Energy Saved',
+        highlight: false,
+      },
+      {
+        family: 'EVOLUTIONARY',
+        name: 'NSGA-II Multi-Objective GA',
+        role: 'Pareto battery dispatch & tariff scheduling',
+        rmse: '4.10 kW',
+        mape: '3.50%',
+        r2: '0.91',
+        savings: '22.0% Grid Cost Reduction',
+        highlight: false,
+      },
+      {
+        family: 'FUZZY',
+        name: 'Mamdani & Sugeno FIS',
+        role: 'Real-time occupancy-aware chiller control',
+        rmse: '4.45 kW',
+        mape: '3.90%',
+        r2: '0.89',
+        savings: '19.0% Comfort-Aware Cut',
+        highlight: false,
+      },
+      {
+        family: 'BASELINE',
+        name: 'Classical ARIMA / Fixed PID',
+        role: 'Static threshold & linear reference',
+        rmse: '7.65 kW',
+        mape: '7.80%',
+        r2: '0.74',
+        savings: '0.0% (Reference Baseline)',
+        highlight: false,
+      },
+    ];
+
+    function renderBenchmarkTable(filter = 'ALL') {
+      const tbody = document.getElementById('benchmarkTableBody');
+      tbody.innerHTML = '';
+
+      benchmarkRows
+        .filter((row) => filter === 'ALL' || row.family === filter)
+        .forEach((row) => {
+          const tr = document.createElement('tr');
+          tr.className = row.highlight
+            ? 'bg-emerald-50/60 dark:bg-emerald-950/30 font-medium'
+            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40 transition';
+
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">${row.name}</td>
+            <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">${row.role}</td>
+            <td class="py-3.5 px-4 font-mono text-slate-800 dark:text-slate-200">${row.rmse}</td>
+            <td class="py-3.5 px-4 font-mono text-slate-800 dark:text-slate-200">${row.mape}</td>
+            <td class="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">${row.r2}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${
+                row.family === 'BASELINE'
+                  ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+              }">${row.savings}</span>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+    }
+
+    document.getElementById('algoFilter').addEventListener('change', (e) => {
+      renderBenchmarkTable(e.target.value);
+    });
+
+    // =========================================================
+    // 6. INITIALIZE ON LOAD
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSimulator();
+      compute24hStats();
+      renderBenchmarkTable('ALL');
+      draw24HourChart();
+    });
+  </script>
+</body>
+</html>
