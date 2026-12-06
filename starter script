@@ -1,0 +1,117 @@
+"""
+Soft Computing for Climate & Energy Control — Introductory Starter Script
+Authors: Tulip, Chirag, Aditya
+Course: Soft Computing
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import List, Tuple
+
+
+@dataclass
+class BuildingReading:
+    hour: int
+    temp_c: float          # Indoor temperature (°C)
+    occupancy: float       # Normalized occupancy [0.0, 1.0]
+    solar_kw: float        # Predicted solar generation (kW)
+    tariff_per_kwh: float  # Electricity price ($/kWh)
+
+
+def evaluate_statistical_metrics(
+    actual: List[float], predicted: List[float]
+) -> dict[str, float]:
+    """Compute RMSE, MAPE (%), and R^2 for forecasting evaluation."""
+    if len(actual) != len(predicted) or not actual:
+        raise ValueError("actual and predicted must be non-empty lists of equal length.")
+
+    n = len(actual)
+    rmse = math.sqrt(sum((a - p) ** 2 for a, p in zip(actual, predicted)) / n)
+
+    mape = (
+        sum(abs((a - p) / a) for a, p in zip(actual, predicted) if a != 0)
+        / sum(1 for a in actual if a != 0)
+    ) * 100.0
+
+    mean_actual = sum(actual) / n
+    ss_res = sum((a - p) ** 2 for a, p in zip(actual, predicted))
+    ss_tot = sum((a - mean_actual) ** 2 for a in actual)
+    r2 = 1.0 - (ss_res / ss_tot) if ss_tot != 0 else 0.0
+
+    return {"RMSE": round(rmse, 4), "MAPE_%": round(mape, 2), "R2": round(r2, 4)}
+
+
+def fuzzy_cooling_controller(temp_c: float, occupancy: float) -> Tuple[str, float]:
+    """
+    Illustrative rule-based cooling decision:
+    - High temp & high occupancy -> strong cooling (0.85)
+    - Moderate temp or partial occupancy -> moderate cooling (0.45)
+    - Low temp or vacant room -> eco/minimal cooling (0.15)
+    """
+    warm_degree = max(0.0, min(1.0, (temp_c - 21.0) / 8.0))  # 21°C -> 0.0, 29°C -> 1.0
+    occ_degree = max(0.0, min(1.0, occupancy))
+
+    rule_strong = min(warm_degree, occ_degree)
+    rule_moderate = min(warm_degree, 1.0 - occ_degree * 0.5) * 0.6
+
+    # Defuzzification via weighted average of representative output levels
+    levels = [(0.15, 0.2), (0.50, rule_moderate), (0.90, rule_strong)]
+    total_weight = sum(w for _, w in levels)
+    cooling_setpoint = (
+        sum(val * w for val, w in levels) / total_weight if total_weight > 0 else 0.15
+    )
+
+    if cooling_setpoint >= 0.70:
+        mode = "STRONG"
+    elif cooling_setpoint >= 0.35:
+        mode = "MODERATE"
+    else:
+        mode = "ECO"
+
+    return mode, round(cooling_setpoint, 2)
+
+
+def optimize_battery_charge_hours(readings: List[BuildingReading]) -> List[int]:
+    """
+    Simple heuristic/search selection of hours to favor battery charging:
+    high solar availability and low electricity tariff.
+    """
+    scored_hours = sorted(
+        readings,
+        key=lambda r: (r.solar_kw / max(r.tariff_per_kwh, 0.01)),
+        reverse=True,
+    )
+    return sorted(r.hour for r in scored_hours[:3])
+
+
+def main() -> None:
+    sample_readings = [
+        BuildingReading(hour=8,  temp_c=23.5, occupancy=0.4, solar_kw=2.5, tariff_per_kwh=0.14),
+        BuildingReading(hour=12, temp_c=27.5, occupancy=0.9, solar_kw=9.0, tariff_per_kwh=0.11),
+        BuildingReading(hour=15, temp_c=28.5, occupancy=0.8, solar_kw=6.5, tariff_per_kwh=0.18),
+        BuildingReading(hour=19, temp_c=25.0, occupancy=0.3, solar_kw=0.2, tariff_per_kwh=0.26),
+        BuildingReading(hour=22, temp_c=22.0, occupancy=0.1, solar_kw=0.0, tariff_per_kwh=0.12),
+    ]
+
+    print("=== Soft Computing: Climate & Energy Control Demo ===")
+    for r in sample_readings:
+        mode, level = fuzzy_cooling_controller(r.temp_c, r.occupancy)
+        print(
+            f"Hour {r.hour:02d}:00 | Temp={r.temp_c}°C, Occ={r.occupancy:.1f} "
+            f"-> Cooling={mode} ({level:.2f})"
+        )
+
+    best_charge_hours = optimize_battery_charge_hours(sample_readings)
+    print(f"\nRecommended top battery charging hours (solar/tariff score): {best_charge_hours}")
+
+    # Example statistical evaluation of a load/temperature forecast (kW or °C)
+    actual_load = [120.0, 145.0, 160.0, 150.0, 115.0]
+    predicted_load = [118.0, 142.0, 155.0, 154.0, 117.0]
+    metrics = evaluate_statistical_metrics(actual_load, predicted_load)
+    print(f"Forecast Statistical Metrics: {metrics}")
+
+
+if __name__ == "__main__":
+    main()
